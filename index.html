@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAME ZONE — Neon Arcade & Brain Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-icon">◈</span>
+        <span>GAME <strong class="neon-text-cyan">ZONE</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-nav="home">Home</button>
+        <button class="nav-btn" data-nav="games">Games <span class="badge-count">20</span></button>
+        <button class="nav-btn" data-nav="tournaments">Tournaments</button>
+        <button class="nav-btn" data-nav="leaderboard">Leaderboard</button>
+        <button class="nav-btn" data-nav="profile">Profile</button>
+      </nav>
+
+      <div class="nav-right">
+        <div class="xp-pill" title="Jami Ball / XP">
+          <span class="xp-dot"></span>
+          <span id="navScore">0</span> PTS
+        </div>
+        <button class="profile-chip" id="navProfileBtn" data-nav="profile">
+          <span class="avatar-mini" id="navAvatar">GZ</span>
+          <span id="navUsername">CyberPlayer</span>
+        </button>
+        <button class="burger-btn" id="burgerBtn" aria-label="Menyu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- HOME SECTION -->
+    <section id="section-home" class="page-section active">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-tag">⚡ SEASON 2026 • 20 LIVE MINI-GAMES</div>
+          <h1 class="hero-title">
+            AQL, TEZLIK VA <span class="neon-text-pink">NEON</span> ARENA
+          </h1>
+          <p class="hero-subtitle">
+            Xotira, matematika, mantiqiy savollar, tezkor fikrlash va puzzle o‘yinlarida kuchingizni sinang. Ball to‘plang, kunlik topshiriqlarni bajaring va reyting cho‘qqisiga chiqing!
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="heroPlayBtn">▶ O‘yinlarni Boshlash</button>
+            <button class="btn btn-ghost" data-nav="tournaments">🏆 Turnirlar</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong id="homeTotalGames">20</strong>
+              <span>Ishlaydigan O‘yin</span>
+            </div>
+            <div class="stat-box">
+              <strong id="homeUserScore">0</strong>
+              <span>Sizning Balingiz</span>
+            </div>
+            <div class="stat-box">
+              <strong id="homeUserRank">#—</strong>
+              <span>Reyting O‘rni</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel glass-card">
+          <div class="panel-header">
+            <h3>🎯 Kunlik Topshiriqlar</h3>
+            <span class="reset-tag" id="dailyResetLabel">Har kuni yangilanadi</span>
+          </div>
+          <div class="daily-list" id="dailyQuestsList"></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <h2>🔥 Mashhur O‘yinlar</h2>
+          <button class="link-btn" data-nav="games">Barchasini ko‘rish (20) →</button>
+        </div>
+        <div class="games-grid featured-grid" id="featuredGamesGrid"></div>
+      </div>
+    </section>
+
+    <!-- GAMES SECTION -->
+    <section id="section-games" class="page-section">
+      <div class="section-head">
+        <div>
+          <h2>🎮 Barcha Mini-O‘yinlar (20)</h2>
+          <p class="section-desc">Kategoriya tanlang yoki o‘yin nomi bo‘yicha qidiring</p>
+        </div>
+        <div class="search-box">
+          <input type="text" id="gameSearchInput" placeholder="O‘yin qidirish..." />
+        </div>
+      </div>
+
+      <div class="filter-tabs" id="categoryTabs">
+        <button class="filter-btn active" data-cat="all">Barchasi (20)</button>
+        <button class="filter-btn" data-cat="memory">🧠 Xotira</button>
+        <button class="filter-btn" data-cat="math">➕ Matematika</button>
+        <button class="filter-btn" data-cat="logic">💡 Mantiqiy</button>
+        <button class="filter-btn" data-cat="reflex">⚡ Tezkor</button>
+        <button class="filter-btn" data-cat="puzzle">🧩 Puzzle</button>
+      </div>
+
+      <div class="games-grid" id="allGamesGrid"></div>
+    </section>
+
+    <!-- TOURNAMENTS SECTION -->
+    <section id="section-tournaments" class="page-section">
+      <div class="section-head">
+        <div>
+          <h2>🏆 Jonli Turnirlar</h2>
+          <p class="section-desc">Turnirga qo‘shiling, belgilangan o‘yinlarda ball yig‘ing va sovrinli o‘rinlarni egallang</p>
+        </div>
+      </div>
+      <div class="tournaments-grid" id="tournamentsGrid"></div>
+    </section>
+
+    <!-- LEADERBOARD SECTION -->
+    <section id="section-leaderboard" class="page-section">
+      <div class="section-head">
+        <div>
+          <h2>📊 O‘yinchilar Reytingi</h2>
+          <p class="section-desc">Eng yuqori ball to‘plagan TOP o‘yinchilar jadvali</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="resetDemoScoresBtn">Reytingni yangilash</button>
+      </div>
+
+      <div class="glass-card leaderboard-card">
+        <div class="table-responsive">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>O‘yinchi</th>
+                <th>Daraja</th>
+                <th>O‘yinlar</th>
+                <th>Ball (PTS)</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE SECTION -->
+    <section id="section-profile" class="page-section">
+      <div class="section-head">
+        <div>
+          <h2>👤 O‘yinchi Profili</h2>
+          <p class="section-desc">Nik, avatar va statistikangiz LocalStorage’da saqlanadi</p>
+        </div>
+      </div>
+
+      <div class="profile-layout">
+        <div class="glass-card profile-editor">
+          <div class="profile-preview">
+            <div class="avatar-large" id="profileAvatarPreview">GZ</div>
+            <div>
+              <h3 id="profileNameDisplay">CyberPlayer</h3>
+              <p class="muted" id="profileTitleDisplay">Rookie Hacker • Level 1</p>
+            </div>
+          </div>
+
+          <form id="profileForm" class="profile-form">
+            <div class="form-group">
+              <label for="usernameInput">O‘yinchi Niki</label>
+              <input type="text" id="usernameInput" maxlength="20" required placeholder="Masalan: NeoRunner" />
+            </div>
+
+            <div class="form-group">
+              <label for="taglineInput">Shior / Bio</label>
+              <input type="text" id="taglineInput" maxlength="55" placeholder="Tez fikr, aniq zarba!" />
+            </div>
+
+            <div class="form-group">
+              <label>Avatar Rangini Tanlang</label>
+              <div class="avatar-picker" id="avatarPicker">
+                <button type="button" class="color-swatch active" data-color="cyan" style="background:linear-gradient(135deg,#00f5d4,#00bbf9)">GZ</button>
+                <button type="button" class="color-swatch" data-color="pink" style="background:linear-gradient(135deg,#ff2a85,#9b5de5)">NX</button>
+                <button type="button" class="color-swatch" data-color="lime" style="background:linear-gradient(135deg,#aacc00,#00f5d4)">VX</button>
+                <button type="button" class="color-swatch" data-color="gold" style="background:linear-gradient(135deg,#ffd166,#f77f00)">KR</button>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">💾 Profilni Saqlash</button>
+              <button type="button" class="btn btn-danger-ghost" id="resetProgressBtn">🗑 Progressni Tozalash</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="glass-card profile-stats-panel">
+          <h3>📈 Statistika va Natijalar</h3>
+          <div class="stats-mini-grid">
+            <div class="mini-stat">
+              <span id="statTotalScore">0</span>
+              <small>Jami Ball</small>
+            </div>
+            <div class="mini-stat">
+              <span id="statGamesPlayed">0</span>
+              <small>O‘ynalgan O‘yinlar</small>
+            </div>
+            <div class="mini-stat">
+              <span id="statQuestsDone">0</span>
+              <small>Bajarilgan Topshiriq</small>
+            </div>
+            <div class="mini-stat">
+              <span id="statBestGame">—</span>
+              <small>Eng Yuqori Rekord</small>
+            </div>
+          </div>
+
+          <h4 class="sub-heading">🕒 So‘nggi O‘yin Natijalari</h4>
+          <div class="history-list" id="matchHistoryList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GAME MODAL -->
+  <div class="modal-backdrop" id="gameModalBackdrop" aria-hidden="true">
+    <div class="modal-dialog glass-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <span class="modal-cat-badge" id="modalGameCategory">CATEGORY</span>
+          <h2 id="modalGameTitle">Game Title</h2>
+        </div>
+        <div class="modal-hud">
+          <div class="hud-box">
+            <span>⏱ VAQT</span>
+            <strong id="modalTimer">30s</strong>
+          </div>
+          <div class="hud-box">
+            <span>⭐ BALL</span>
+            <strong id="modalScore">0</strong>
+          </div>
+          <button class="close-modal-btn" id="closeModalBtn" aria-label="Yopish">✕</button>
+        </div>
+      </div>
+
+      <p class="modal-instruction" id="modalGameDesc">O‘yin qoidasi...</p>
+
+      <div class="game-stage" id="gameStage"></div>
+
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="restartGameBtn">↻ Qayta Boshlash</button>
+        <button class="btn btn-ghost" id="finishModalBtn">Chiqish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
